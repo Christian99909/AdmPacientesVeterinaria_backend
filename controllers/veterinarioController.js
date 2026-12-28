@@ -77,6 +77,8 @@ const autenticar = async (req, res) => {
 
         return res.status(400).json({msg: error.message});
     }
+
+    // Comprobar si el usuario esta confirmado
     
 };
 

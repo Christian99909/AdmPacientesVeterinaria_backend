@@ -48,7 +48,7 @@ const confirmar = async (req, res) => {
         
         const error = new Error('Token no válido');
 
-        return res.status(400).json({msg: error.message});
+        return res.status(404).json({msg: error.message});
     }
 
     try {

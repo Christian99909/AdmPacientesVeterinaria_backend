@@ -43,11 +43,11 @@ const veterinarioSchema = mongoose.Schema({
 
 });
 
-veterinarioSchema.pre('save', async function (next) {
+veterinarioSchema.pre('save', async function () {
 
     if (!this.isModified('password')) {
 
-        next();
+        return;
         
     }
     const salt = await bcrypt.genSalt(10);

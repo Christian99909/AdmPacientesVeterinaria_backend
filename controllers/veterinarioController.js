@@ -1,4 +1,5 @@
 import Veterinario from "../models/Veterinario.js"
+import generarJWT from "../helpers/generarJWT.js";
 
 
 const registrar = async (req, res) => {
@@ -90,7 +91,7 @@ const autenticar = async (req, res) => {
 
     if(await usuario.comprobarPassword(password)){
 
-        console.log('Password correcto');
+        res.json({token: generarJWT()})
     }else{
         const error = new Error('El password es incorrecto');
         return res.status(403).json({msg: error.message})
